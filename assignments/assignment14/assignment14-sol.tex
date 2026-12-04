@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+% 在本文件所在目录运行 latexmk -xelatex assignment14-sol.tex。
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={线性代数第十四次作业},pdfsubject={MATH1205 内积与正交}}
+\ctexset{section={format=\large\bfseries,beforeskip=2.2ex,afterskip=.8ex}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.3em}
+\linespread{1.08}
+\pagestyle{plain}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathsf{T}}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+\noindent{\LARGE\bfseries 线性代数第十四次作业}\hfill{\small MATH1205}\par
+\vspace{.4em}\hrule height .4pt
+
+\section*{第 17 题\quad 内积、长度、距离与夹角}
+
+\textbf{（1）}在 $\R^4$ 中取标准内积 $(x,y)=x^\T y$。由题给分量，
+\[
+  \begin{aligned}
+    (\alpha_1,\beta_1)&=1\cdot3+1\cdot1+1\cdot(-1)+2\cdot0=3,\\
+    (\alpha_2,\beta_2)&=2\cdot1+1\cdot2+3\cdot(-2)+2\cdot1=0.
+  \end{aligned}
+\]
+
+\textbf{（2）}由 $\|x\|=\sqrt{(x,x)}$ 得
+\[
+  \|\alpha_1\|=\sqrt{1+1+1+4}=\sqrt7,\qquad
+  \|\beta_1\|=\sqrt{9+1+1+0}=\sqrt{11}.
+\]
+两对向量的差及其长度分别为
+\[
+  \begin{aligned}
+    \alpha_1-\beta_1&=(-2,0,2,2)^\T,&
+    \|\alpha_1-\beta_1\|&=\sqrt{4+0+4+4}=2\sqrt3,\\
+    \alpha_2-\beta_2&=(1,-1,5,1)^\T,&
+    \|\alpha_2-\beta_2\|&=\sqrt{1+1+25+1}=2\sqrt7.
+  \end{aligned}
+\]
+
+\textbf{（3）}对非零向量，夹角的余弦为 $(x,y)/(\|x\|\|y\|)$。因此
+\[
+  \angle(\alpha_1,\beta_1)=\arccos\frac{3}{\sqrt{77}},\qquad
+  \angle(\alpha_2,\beta_2)=\frac{\pi}{2}.
+\]
+
+\section*{第 19 题\quad 用施密特正交化构造标准正交基}
+
+取 $u_1=\alpha_1=(2,0,0)^\T$。由于 $(\alpha_2,u_1)=0$，第二个正交向量为
+$u_2=\alpha_2=(0,1,-1)^\T$。从 $\alpha_3$ 中减去它在这两个方向上的投影，得
+\[
+  \begin{aligned}
+    u_3&=\alpha_3-\frac{(\alpha_3,u_1)}{(u_1,u_1)}u_1
+                  -\frac{(\alpha_3,u_2)}{(u_2,u_2)}u_2\\
+       &=(5,6,0)^\T-\frac{10}{4}(2,0,0)^\T-\frac{6}{2}(0,1,-1)^\T
+        =(0,3,3)^\T.
+  \end{aligned}
+\]
+$u_1,u_2,u_3$ 的长度依次为 $2,\sqrt2,3\sqrt2$。分别除以各自的长度，就得到
+$\R^3$ 的一组标准正交基
+\[
+  e_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\qquad
+  e_2=\frac1{\sqrt2}\begin{pmatrix}0\\1\\-1\end{pmatrix},\qquad
+  e_3=\frac1{\sqrt2}\begin{pmatrix}0\\1\\1\end{pmatrix}.
+\]
+
+\newpage
+\section*{第 21 题\quad 用内积判定向量相等}
+
+\textbf{（1）}由于 $\alpha_1,\ldots,\alpha_n$ 是 $\R^n$ 的一组基，可写
+$\beta=\sum_{i=1}^{n}c_i\alpha_i$。由线性性和题设的正交条件，
+\[
+  (\beta,\beta)=\sum_{i=1}^{n}c_i(\alpha_i,\beta)=0.
+\]
+由内积的正定性，$\beta=0$。
+
+\textbf{（2）}令 $d=\alpha-\beta$。对任意 $\gamma\in\R^n$ 都有
+$(d,\gamma)=(\alpha,\gamma)-(\beta,\gamma)=0$。特别地，取 $\gamma=d$，
+得到 $(d,d)=0$，故 $d=0$，即 $\alpha=\beta$。
+
+\section*{第 25 题\quad 求使矩阵正交的全部参数}
+
+按列计算 $A^\T A$，得
+\[
+  A=\begin{pmatrix}0&1&0\\ a&0&c\\ b&0&\tfrac12\end{pmatrix},\qquad
+  A^\T A=\begin{pmatrix}
+    a^2+b^2&0&ac+\tfrac b2\\
+    0&1&0\\
+    ac+\tfrac b2&0&c^2+\tfrac14
+  \end{pmatrix}.
+\]
+令 $A^\T A=I_3$，即要求
+\[
+  a^2+b^2=1,\qquad ac+\tfrac b2=0,\qquad c^2+\tfrac14=1.
+\]
+后两式给出 $b=-2ac$ 和 $c^2=3/4$。代入第一式，得
+$1=a^2(1+4c^2)=4a^2$，所以 $a=\pm1/2$。记 $s=\sqrt3/2$，
+则全部四组 $(a,b,c)$ 为
+\[
+  \bigl(\tfrac12,-s,s\bigr),\quad \bigl(\tfrac12,s,-s\bigr),\quad
+  \bigl(-\tfrac12,s,s\bigr),\quad \bigl(-\tfrac12,-s,-s\bigr).
+\]
+这四组均满足上述三个方程，故都使 $A$ 正交。
+
+\section*{第 29 题\quad 分块对角矩阵的正交性}
+
+设 $A,B$ 分别为 $m$ 阶、$n$ 阶正交矩阵，则 $A^\T A=I_m$，
+$B^\T B=I_n$。记题给分块矩阵为 $D$，分块相乘得
+\[
+  D^\T D=
+  \begin{pmatrix}A^\T&0\\0&B^\T\end{pmatrix}
+  \begin{pmatrix}A&0\\0&B\end{pmatrix}
+  =\begin{pmatrix}A^\T A&0\\0&B^\T B\end{pmatrix}
+  =I_{m+n}.
+\]
+故 $D$ 是正交矩阵。
+
+\newpage
+\section*{第 31 题\quad 与 \(n-1\) 个无关向量都正交的向量}
+
+把 $\alpha_1,\ldots,\alpha_{n-1}$ 的转置作为矩阵 $C$ 的各行。对任意 $x\in\R^n$，
+\[
+  Cx=\begin{pmatrix}
+    \alpha_1^\T\\ \vdots\\ \alpha_{n-1}^\T
+  \end{pmatrix}x
+  =\begin{pmatrix}
+    (\alpha_1,x)\\ \vdots\\ (\alpha_{n-1},x)
+  \end{pmatrix}.
+\]
+因此，与每个 $\alpha_i$ 正交等价于属于齐次方程 $Cx=0$ 的解空间。
+由 $\alpha_1,\ldots,\alpha_{n-1}$ 线性无关，得 $\operatorname{rank}C=n-1$，从而
+\[
+  \dim\ker C=n-\operatorname{rank}C=n-(n-1)=1.
+\]
+题设给出 $\beta_1,\beta_2\in\ker C$。一维空间中任意两个向量都线性相关，故结论成立。
+
+\section*{第 34 题\quad 矩阵空间的内积与标准正交基}
+
+\textbf{（1）}设 $A=(a_{ij}),\,B=(b_{ij})\in\R^{n\times n}$。
+因 $(AB^\T)_{ii}=\sum_{j=1}^n a_{ij}b_{ij}$，对所有对角元求和即得
+\[
+  (A,B)=\tr(AB^\T)=\sum_{i=1}^n\sum_{j=1}^n a_{ij}b_{ij}.
+\]
+交换 $A,B$ 后上式值相同，故 $(A,B)=(B,A)$。对任意实数 $s,t$ 及矩阵
+$C=(c_{ij})\in\R^{n\times n}$，
+\[
+  (sA+tC,B)=\sum_{i,j}(sa_{ij}+tc_{ij})b_{ij}
+           =s(A,B)+t(C,B).
+\]
+这给出第一变量的线性性，第二变量的线性性也由对称性得到。此外，
+\[
+  (A,A)=\sum_{i,j}a_{ij}^2\ge0,\qquad
+  (A,A)=0\iff \text{每个 }a_{ij}=0\iff A=0.
+\]
+因此 $(A,B)=\tr(AB^\T)$ 满足实内积的条件，使 $\R^{n\times n}$ 成为欧氏空间。
+
+\textbf{（2）}令 $E_{ij}$ 为仅在第 $i$ 行、第 $j$ 列取值 $1$，其余元素均为 $0$ 的矩阵。
+由上面的内积公式，
+\[
+  (E_{ij},E_{k\ell})=
+  \begin{cases}
+    1,& (i,j)=(k,\ell),\\
+    0,& (i,j)\ne(k,\ell).
+  \end{cases}
+\]
+又每个 $A$ 都有唯一展开 $A=\sum_{i,j}a_{ij}E_{ij}$，故
+$\{E_{ij}\mid 1\le i,j\le n\}$ 是一组标准正交基，共有 $n^2$ 个元素。
+
+\end{document}
