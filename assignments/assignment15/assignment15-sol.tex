@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+% 在本文件所在目录运行 latexmk -xelatex assignment15-sol.tex。
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={线性代数第十五次作业},pdfsubject={MATH1205 线性变换及其矩阵}}
+\ctexset{section={format=\large\bfseries,beforeskip=1.7ex,afterskip=.6ex}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.24em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\pagestyle{plain}
+\newcommand{\T}{\mathsf T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+\noindent{\LARGE\bfseries 线性代数第十五次作业}\hfill{\small MATH1205}\par
+\vspace{.4em}\hrule height .4pt
+
+\section*{第 35 题\quad 判断变换的线性性}
+线性变换须对任意向量 $u,v$ 和标量 $s,t$ 满足 $T(su+tv)=sT(u)+tT(v)$。
+
+\textbf{（1）非线性。}线性变换必有 $T(0)=0$，而平移 $T(\alpha)=\alpha+\alpha_0$ 给出 $T(0)=\alpha_0\ne0$。
+
+\textbf{（2）线性。}固定 $\alpha_0$，由实内积对第一变量的线性性得
+\[
+  T(su+tv)=(su+tv,\alpha_0)\alpha_0
+  =\bigl(s(u,\alpha_0)+t(v,\alpha_0)\bigr)\alpha_0=sT(u)+tT(v).
+\]
+
+\textbf{（3）线性。}对 $p,q\in F[x]$，代入 $x+1$ 得
+$(sp+tq)(x+1)=s\,p(x+1)+t\,q(x+1)$。
+
+\textbf{（4）线性。}$(sp+tq)(x_0)=s\,p(x_0)+t\,q(x_0)$，所得标量可视为 $F[x]$ 中的常数多项式。
+
+\textbf{（5）线性。}乘以固定多项式 $x$ 满足
+$T(sp+tq)=x(sp+tq)=s(xp)+t(xq)$。
+
+\textbf{（6）非线性。}取单位矩阵 $I_n$，有 $T(2I_n)=4I_n\ne 2I_n=2T(I_n)$，违反齐次性。
+
+\textbf{（7）线性。}投影可写成 $T(x)=(x_1,x_2,0)^\T=\diag(1,1,0)x$，固定矩阵左乘保持线性组合。
+
+\section*{第 37 题\quad 由一组基及其像求变换矩阵}
+记 $\B=(\alpha_1,\alpha_2,\alpha_3)$，$e$ 为标准基。令 $P,Q$ 分别以 $\alpha_j,\alpha'_j$ 的标准坐标为列，得
+\[
+  P=\begin{pmatrix}-1&0&-3\\0&1&-1\\2&1&0\end{pmatrix},\qquad
+  Q=\begin{pmatrix}-5&0&-5\\0&-1&-1\\3&6&9\end{pmatrix},\qquad
+  P^{-1}=\frac15\begin{pmatrix}1&-3&3\\-2&6&-1\\-2&1&-1\end{pmatrix}.
+\]
+\textbf{（1）}矩阵 $B=[T]_{\B}$ 的第 $j$ 列是 $[\alpha'_j]_{\B}$，故 $PB=Q$。
+
+\textbf{（2）}标准基下的矩阵 $A=[T]_e$ 满足 $A\alpha_j=\alpha'_j$，故 $AP=Q$。两式分别给出
+\[
+  B=P^{-1}Q=\frac15
+  \begin{pmatrix}4&21&25\\7&-12&-5\\7&-7&0\end{pmatrix},\qquad
+  A=QP^{-1}=\frac15
+  \begin{pmatrix}5&10&-10\\4&-7&2\\-27&36&-6\end{pmatrix}.
+\]
+\textbf{（3）}对标准坐标列向量 $x=(x_1,x_2,x_3)^\T$，由上式得
+\[
+  T(x)=Ax=\frac15
+  \begin{pmatrix}
+    5x_1+10x_2-10x_3\\
+    4x_1-7x_2+2x_3\\
+    -27x_1+36x_2-6x_3
+  \end{pmatrix}.
+\]
+
+\newpage
+\section*{第 40 题\quad 交换两个基向量}
+由原矩阵的两列可知
+\[
+  T(\alpha_1)=a_{11}\alpha_1+a_{21}\alpha_2,\qquad
+  T(\alpha_2)=a_{12}\alpha_1+a_{22}\alpha_2.
+\]
+在新基 $(\alpha_2,\alpha_1)$ 下，第一列是 $T(\alpha_2)$ 的坐标
+$(a_{22},a_{12})^\T$，第二列是 $T(\alpha_1)$ 的坐标 $(a_{21},a_{11})^\T$。
+所以所求矩阵为
+\[
+  [T]_{(\alpha_2,\alpha_1)}
+  =\begin{pmatrix}a_{22}&a_{21}\\a_{12}&a_{11}\end{pmatrix}.
+\]
+
+\section*{第 41 题\quad 三组新基下的变换矩阵}
+记原基为 $\E=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$，题给矩阵为 $A=[T]_{\E}$。
+对任一新基 $\B=(\eta_1,\eta_2,\eta_3)$，令 $S$ 的第 $j$ 列为 $[\eta_j]_{\E}$。
+由 $[v]_{\E}=S[v]_{\B}$ 得
+\[
+  [T(v)]_{\B}=S^{-1}[T(v)]_{\E}=S^{-1}AS[v]_{\B},
+  \qquad [T]_{\B}=S^{-1}AS.
+\]
+
+\textbf{（1）基 $(\varepsilon_3,\varepsilon_2,\varepsilon_1)$。}
+此时 $S^{-1}=S$。右乘 $S$ 将列倒序，左乘 $S$ 将行倒序，故
+\[
+  S=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\qquad
+  [T]_{\B}=
+  \begin{pmatrix}
+    a_{33}&a_{32}&a_{31}\\
+    a_{23}&a_{22}&a_{21}\\
+    a_{13}&a_{12}&a_{11}
+  \end{pmatrix}.
+\]
+
+\textbf{（2）基 $(k\varepsilon_1,\varepsilon_2,\varepsilon_3)$，$k\ne0$。}
+右乘 $S$ 将第一列乘以 $k$，左乘 $S^{-1}$ 将第一行除以 $k$，所以
+\[
+  S=\diag(k,1,1),\qquad
+  [T]_{\B}=
+  \begin{pmatrix}
+    a_{11}&a_{12}/k&a_{13}/k\\
+    k a_{21}&a_{22}&a_{23}\\
+    k a_{31}&a_{32}&a_{33}
+  \end{pmatrix}.
+\]
+
+\textbf{（3）基 $(\varepsilon_1,\varepsilon_1+\varepsilon_2,\varepsilon_3)$。}
+将新基向量按原基展开，得
+\[
+  S=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},\qquad
+  S^{-1}=\begin{pmatrix}1&-1&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+先把 $A$ 的第一列加到第二列，再从所得矩阵的第一行减去第二行，得
+\[
+  [T]_{\B}=
+  \begin{pmatrix}
+    a_{11}-a_{21}&a_{11}+a_{12}-a_{21}-a_{22}&a_{13}-a_{23}\\
+    a_{21}&a_{21}+a_{22}&a_{23}\\
+    a_{31}&a_{31}+a_{32}&a_{33}
+  \end{pmatrix}.
+\]
+\end{document}
