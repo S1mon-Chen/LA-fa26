@@ -1,0 +1,128 @@
+% !TeX program = xelatex
+% 在本文件所在目录运行 latexmk -xelatex assignment16-sol.tex。
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={线性代数第十六次作业},pdfsubject={MATH1205 线性变换、特征值与矩阵相似}}
+\ctexset{section={format=\large\bfseries,beforeskip=1.55ex,afterskip=.55ex}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.2em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\pagestyle{plain}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+\noindent{\LARGE\bfseries 线性代数第十六次作业}\hfill{\small MATH1205}\par
+\vspace{.4em}\hrule height .4pt
+
+\section*{第 42 题\quad 证明 \(\xi,T\xi,\ldots,T^{k-1}\xi\) 线性无关}
+记 $T^0=I$。由 $T^k\xi=0$ 知，对一切 $m\ge k$ 都有 $T^m\xi=0$。
+设 $\sum_{j=0}^{k-1}c_jT^j\xi=0$。若系数不全为零，取使 $c_r\ne0$ 的最小下标 $r$。
+对等式两边作用 $T^{k-1-r}$，所有 $j>r$ 的项都因幂次至少为 $k$ 而消失，故
+\[
+  0=T^{k-1-r}\!\left(\sum_{j=r}^{k-1}c_jT^j\xi\right)=c_rT^{k-1}\xi .
+\]
+这与 $c_r\ne0$ 且 $T^{k-1}\xi\ne0$ 矛盾。因此各系数全为零，所给向量组线性无关。
+
+\section*{第 43 题\quad 构造使矩阵具有指定形式的基}
+令 $v_j=T^{j-1}\xi$（$1\le j\le n$）。由 $T^{n-1}\xi\ne0$、$T^n\xi=0$ 及第 42 题，
+$v_1,\ldots,v_n$ 线性无关。它们共有 $n=\dim V$ 个，故 $\mathcal B=(v_1,\ldots,v_n)$ 是一组基。
+当 $j<n$ 时，$Tv_j=v_{j+1}$，故第 $j$ 列只有第 $j+1$ 行的元素为 $1$，其余均为零。
+又因 $Tv_n=0$，末列全为零。所以
+\[
+  [T]_{\mathcal B}=
+  \begin{pmatrix}
+    0      & 0      & \cdots & 0      \\
+    1      & 0      & \ddots & \vdots \\
+    \vdots & \ddots & \ddots & 0      \\
+    0      & \cdots & 1      & 0
+  \end{pmatrix}_{n\times n}.
+\]
+
+\section*{第 60 题\quad 坐标右移变换}
+\textbf{（1）} 对 $u,v\in\R^n$ 及 $a,b\in\R$，按坐标计算得
+\[
+  T(au+bv)=(0,au_1+bv_1,\ldots,au_{n-1}+bv_{n-1})=aT(u)+bT(v).
+\]
+故 $T$ 线性。对标准基向量有 $Te_i=e_{i+1}$（$i<n$），$Te_n=0$。
+所以 $T^n$ 把每个基向量都送到零，由线性性得 $T^n=\theta$。
+
+\textbf{（2）} $T(x)=0$ 当且仅当前 $n-1$ 个坐标均为零。输出的首坐标恒为零，
+且每个 $(0,y_2,\ldots,y_n)$ 都等于 $T(y_2,\ldots,y_n,0)$。因此
+\[
+  \begin{aligned}
+    \ker T &= \Span\{e_n\},          & \dim\ker T &= 1,\\
+    \im T  &= \{y\in\R^n:y_1=0\},   & \dim\im T  &= n-1 .
+  \end{aligned}
+\]
+
+\section*{第 61 题\quad 求三维线性变换的像与核}
+由 $T(x)=(x_1-x_3,x_1+x_2,x_2+x_3)=0$ 得 $x_1=x_3$、$x_2=-x_1$，此时第三个方程也成立。
+故 $\ker T=\Span\{(1,-1,1)\}$，$\dim\ker T=1$。
+
+令 $a=x_1-x_3$、$b=x_2+x_3$，则 $T(x)=(a,a+b,b)$。反过来，任取 $a,b\in\R$，
+都有 $T(a,b,0)=(a,a+b,b)$。因此
+\[
+  \im T=\{y\in\R^3:y_2=y_1+y_3\}
+       =\Span\{(1,1,0),(0,1,1)\}.
+\]
+这两个生成向量线性无关，故 $\dim\im T=2$。
+
+\newpage
+\section*{第 3 题\quad 转置矩阵的特征值}
+设 $\chi_A(t)=\det(tI-A)$。由转置保持行列式的值，有
+\[
+  \chi_{A^{\mathsf T}}(t)
+  =\det(tI-A^{\mathsf T})=\det\bigl((tI-A)^{\mathsf T}\bigr)
+  =\det(tI-A)=\chi_A(t).
+\]
+特征值是特征多项式的根，故 $A^{\mathsf T}$ 与 $A$ 的特征值及其代数重数均相同。
+
+\section*{第 5 题\quad 矩形矩阵乘积的非零特征值}
+设 $A\in F^{m\times n}$、$B\in F^{n\times m}$，取 $AB$ 对应于 $\lambda\ne0$ 的特征向量
+$x\in F^m$。若 $Bx=0$，则 $\lambda x=ABx=0$，与 $x\ne0$ 矛盾。于是 $Bx\in F^n$ 非零，且
+\[
+  (BA)(Bx)=B(ABx)=B(\lambda x)=\lambda(Bx).
+\]
+故 $Bx$ 是 $BA$ 的特征向量，$\lambda$ 是 $BA$ 的特征值。
+
+\section*{第 11 题\quad 求矩阵多项式的行列式}
+取可逆矩阵 $P$ 使 $P^{-1}AP=D=\diag(\lambda_1,\ldots,\lambda_n)$。
+对每个整数 $r\ge0$ 有 $P^{-1}A^rP=D^r$，按多项式 $g$ 的系数作线性组合即得
+\[
+  P^{-1}g(A)P=g(D)=\diag\bigl(g(\lambda_1),\ldots,g(\lambda_n)\bigr).
+\]
+两边取行列式，得到 $\displaystyle |g(A)|=\prod_{i=1}^{n}g(\lambda_i)$。
+
+\section*{第 17 题\quad 同一换基下的和与积}
+由 $P^{-1}A_iP=B_i$（$i=1,2$）以及 $PP^{-1}=I$，分别有
+\[
+  \begin{aligned}
+    P^{-1}(A_1+A_2)P &= P^{-1}A_1P+P^{-1}A_2P=B_1+B_2,\\
+    P^{-1}(A_1A_2)P  &= (P^{-1}A_1P)(P^{-1}A_2P)=B_1B_2 .
+  \end{aligned}
+\]
+故 $A_1+A_2\sim B_1+B_2$，$A_1A_2\sim B_1B_2$。
+
+\section*{第 18 题\quad \(A\) 可逆时交换乘积的次序}
+取 $P=A$。因 $A$ 可逆，$P^{-1}(AB)P=A^{-1}(AB)A=BA$，故 $AB\sim BA$。
+
+\section*{第 19 题\quad 分块对角矩阵的相似性}
+对每个 $i$，由 $A_i\sim B_i$ 取可逆矩阵 $P_i$ 使 $P_i^{-1}A_iP_i=B_i$。
+令 $P=\diag(P_1,\ldots,P_s)$，则 $P$ 可逆，且 $P^{-1}=\diag(P_1^{-1},\ldots,P_s^{-1})$。分块相乘得
+\[
+  \begin{aligned}
+    P^{-1}\diag(A_1,\ldots,A_s)P
+      &=\diag(P_1^{-1}A_1P_1,\ldots,P_s^{-1}A_sP_s)\\
+      &=\diag(B_1,\ldots,B_s).
+  \end{aligned}
+\]
+故题给的两个分块对角矩阵相似。
+\end{document}
