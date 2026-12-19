@@ -1,0 +1,131 @@
+% !TeX program = xelatex
+% 在本文件所在目录运行 latexmk -xelatex assignment18-sol.tex。
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={线性代数第十八次作业},pdfsubject={MATH1205 矩阵相似与对角化}}
+\linespread{1.16}
+\ctexset{section={format=\large\bfseries,beforeskip=1.55ex,afterskip=.55ex}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.18em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\pagestyle{plain}
+\newcommand{\T}{\mathsf T}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+\noindent{\LARGE\bfseries 线性代数第十八次作业}\hfill{\small MATH1205}\par
+\vspace{.4em}\hrule height .4pt
+
+\section*{第 13 题\quad 相似矩阵的性质}
+\textbf{选（D）。}由 $A\sim B$，可取可逆矩阵 $P$ 使 $B=P^{-1}AP$。对任意常数 $t$，
+\[
+  P^{-1}(tE-A)P=tP^{-1}P-P^{-1}AP=tE-B.
+\]
+故 $tE-A\sim tE-B$。（A）中的等式要求 $A=B$。第 16 题（2）（3）给出一对相似矩阵，
+它们不相等，特征向量不同，且都不能对角化，故（A）（B）（C）均不成立。
+
+\section*{第 16 题\quad 判断相似矩阵的七个命题}
+以下设 $B=P^{-1}AP$，其中 $P$ 可逆。
+
+\textbf{（1）正确。}令 $Q=(P^{-1})^\T$，则 $B^\T=P^\T A^\T(P^{-1})^\T=Q^{-1}A^\T Q$。
+
+\textbf{（2）错误。}取
+\[
+  A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+  P=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+  B=P^{-1}AP=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+二者的特征值均为 $0$，但 $Ae_1=0$，$Be_1=e_2$，故 $e_1$ 仅为 $A$ 的特征向量。
+
+\textbf{（3）错误。}仍取（2）中的 $A,B$。若 $A$ 相似于对角矩阵 $D$，则由 $A^2=O$ 得
+$D^2=O$。于是 $D$ 的对角元全为零，进而 $A=O$，与所取的 $A$ 矛盾。
+
+\textbf{（4）正确。}左、右乘可逆矩阵均不改变秩，故 $r(B)=r(P^{-1}AP)=r(A)$。
+
+\textbf{（5）正确。}因 $PP^{-1}=E$，对每个正整数 $k$ 有 $B^k=(P^{-1}AP)^k=P^{-1}A^kP$。
+
+\textbf{（6）正确。}若 $A$ 可逆，则 $B$ 是可逆矩阵的乘积，且 $B^{-1}=P^{-1}A^{-1}P$。
+
+\textbf{（7）正确。}对任意常数 $k$，有 $kB=P^{-1}(kA)P$，故 $kA\sim kB$。
+
+\section*{第 29 题\quad 求矩阵的正整数次幂}
+令 $u=(1,2,4)^\T$，$v=(1,-2,1)^\T$。由题给矩阵得
+\[
+  E-A=\begin{pmatrix}1&-2&1\\2&-4&2\\4&-8&4\end{pmatrix}
+  =uv^\T,\qquad v^\T u=1-4+4=1.
+\]
+由 $(uv^\T)^2=u(v^\T u)v^\T=uv^\T$ 得
+\[
+  A^2=(E-uv^\T)^2=E-2uv^\T+(uv^\T)^2=E-uv^\T=A.
+\]
+故对任意正整数 $n$，反复使用 $A^2=A$ 即得
+\[
+  \boxed{A^n=A=\begin{pmatrix}0&2&-1\\-2&5&-2\\-4&8&-3\end{pmatrix}}.
+\]
+
+\section*{第 35 题\quad 正交矩阵的实特征值}
+设 $\lambda$ 是正交矩阵 $Q$ 的实特征值，取非零实向量 $x$ 使 $Qx=\lambda x$。由 $Q^\T Q=E$ 得
+\[
+  x^\T x=x^\T Q^\T Qx=(Qx)^\T(Qx)=\lambda^2x^\T x.
+\]
+因 $x^\T x>0$，故 $\lambda^2=1$，即 $\lambda=\pm1$。正交矩阵 $\diag(1,-1)$ 同时具有这两个特征值。
+
+\newpage
+\section*{第 36 题\quad 实对称矩阵的正交对角化}
+\textbf{（1）}由第一列知 $Ae_1=2e_1$。再将第二、三列相加和相减，分别得到
+\[
+  A(0,1,1)^\T=5(0,1,1)^\T,\qquad A(0,1,-1)^\T=(0,1,-1)^\T.
+\]
+将这三个两两正交的特征向量单位化，依次作为列向量，得
+\[
+  Q_1=\frac1{\sqrt2}\begin{pmatrix}\sqrt2&0&0\\0&1&1\\0&1&-1\end{pmatrix},
+  \qquad Q_1^{-1}AQ_1=Q_1^\T A Q_1=\diag(2,5,1).
+\]
+
+\textbf{（2）}沿第一行展开特征行列式，得
+\[
+  \det(tE-A)=\begin{vmatrix}t+1&-2&0\\-2&t&-2\\0&-2&t-1\end{vmatrix}
+  =(t+1)\bigl[t(t-1)-4\bigr]-4(t-1)=t(t-3)(t+3).
+\]
+设 $w=(x,y,z)^\T$。由 $Aw=\lambda w$ 得
+$(\lambda+1)x=2y=(\lambda-1)z$ 及 $2x+2z=\lambda y$。
+依次代入 $\lambda=-3,0,3$，可取对应的特征向量为
+\[
+  (2,-2,1)^\T,\qquad (2,1,-2)^\T,\qquad (1,2,2)^\T.
+\]
+三者两两正交，长度均为 $3$。故可取
+\[
+  Q_2=\frac13\begin{pmatrix}2&2&1\\-2&1&2\\1&-2&2\end{pmatrix},
+  \qquad Q_2^{-1}AQ_2=Q_2^\T A Q_2=\diag(-3,0,3).
+\]
+
+\section*{第 40 题\quad 由两个正交向量构成的矩阵}
+\textbf{（1）}题中的 $\alpha,\beta$ 均为行向量。因 $(\alpha^\T\beta)_{ij}=a_i b_j=A_{ij}$，故 $A=\alpha^\T\beta$。
+
+\textbf{（2）}由正交性得 $\beta\alpha^\T=0$，故 $A^2=\alpha^\T(\beta\alpha^\T)\beta=O$。
+
+\textbf{（3）}$A$ 的第 $j$ 列为 $b_j\alpha^\T$。因 $\alpha,\beta$ 均非零，故 $r(A)=1$。
+又 $n>2$，所以 $n-1>r(A)$，所有 $(n-1)$ 阶子式均为零。于是每个代数余子式都为零，伴随矩阵 $A^*=O$。
+
+\textbf{（4）}若 $Ax=\lambda x$ 且 $x\ne0$，则 $0=A^2x=\lambda^2x$，故 $\lambda=0$。
+又 $A\alpha^\T=0$ 且 $\alpha^\T\ne0$，所以 $0$ 是 $A$ 唯一的特征值。
+
+\section*{第 46 题\quad 证明可对角化并写出对角矩阵的形式}
+由题设得 $(A-3E)(A+E)=(A+E)(A-3E)=O$。
+记 $V_3=\ker(A-3E)$，$V_{-1}=\ker(A+E)$。对任意向量 $x$，有
+\[
+  x=\underbrace{\frac{(A+E)x}{4}}_{\in V_3}
+    +\underbrace{\frac{(3E-A)x}{4}}_{\in V_{-1}}.
+\]
+若 $y\in V_3\cap V_{-1}$，则 $3y=Ay=-y$，故 $y=0$。
+因此整个空间是 $V_3$ 与 $V_{-1}$ 的直和。依次取两个子空间的基，合起来就是 $A$ 的一组特征向量基。令 $r=\dim V_3$，则
+\[
+  \boxed{A\sim\diag(3E_r,-E_{n-r})},\qquad 0\le r\le n.
+\]
+当 $r=0$ 或 $r=n$ 时略去相应的空块，所得对角矩阵分别为 $-E$ 或 $3E$。
+\end{document}
