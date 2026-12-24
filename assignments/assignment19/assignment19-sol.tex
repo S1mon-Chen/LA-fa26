@@ -1,0 +1,143 @@
+% !TeX program = xelatex
+% 在本文件所在目录运行 latexmk -xelatex assignment19-sol.tex。
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={线性代数第十九次作业},pdfsubject={MATH1205 实二次型与矩阵合同}}
+\linespread{1.16}
+\ctexset{section={format=\large\bfseries,beforeskip=1.55ex,afterskip=.55ex}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.18em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\pagestyle{plain}
+\newcommand{\T}{\mathsf T}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+{\LARGE\bfseries 线性代数第十九次作业}\hfill{\small MATH1205}\par
+\vspace{.4em}\hrule height .4pt
+
+\section*{第 1 题\quad 求二次型的矩阵与秩}
+记新旧变量列向量分别为 $Y,X$。在 $f=X^\T AX$ 中，$A$ 对称，$x_ix_j$（$i<j$）的系数为 $2a_{ij}$。
+
+\textbf{（1）}由 $f=(x+2y+z)^2$，取 $u=(1,2,1)^\T$，得
+\[
+  A=uu^\T=\begin{pmatrix}1&2&1\\2&4&2\\1&2&1\end{pmatrix},
+  \qquad r(f)=r(A)=1.
+\]
+
+\textbf{（2）}由 $f=(x_1-x_2-x_3)^2+x_2^2$ 得
+\[
+  A=\begin{pmatrix}1&-1&-1\\-1&2&1\\-1&1&1\end{pmatrix},\qquad
+  \begin{vmatrix}1&-1\\-1&2\end{vmatrix}=1\ne 0.
+\]
+左上角二阶子式非零，故 $r(A)\ge 2$。又因第三行是第一行的 $-1$ 倍，故 $r(f)=r(A)=2$。
+
+\textbf{（3）}当 $n\ge 2$ 时，令 $DX=(x_1-x_2,\ldots,x_{n-1}-x_n)^\T$。由 $f=(DX)^\T DX$ 得
+\[
+  A=D^\T D=(a_{ij})_{n\times n},\qquad
+  a_{ij}=\begin{cases}
+    1,  & i=j\in\{1,n\},\\
+    2,  & 1<i=j<n,\\
+   -1,  & |i-j|=1,\\
+    0,  & \text{其余情形}.
+  \end{cases}
+\]
+若 $AX=0$，则 $\lVert DX\rVert^2=X^\T AX=0$，故 $DX=0$。反之，$DX=0$ 也推出 $AX=0$。
+因此 $\ker A=\ker D=\{X:x_1=\cdots=x_n\}$，其维数为 $1$，故 $r(f)=n-1$。
+当 $n=1$ 时，$A=(0)$，结论仍成立。
+
+\section*{第 4 题\quad 用正交变换化二次型为标准形}
+\textbf{（1）}二次型的矩阵及其特征多项式为
+\[
+  A=\begin{pmatrix}2&2&-2\\2&3&0\\-2&0&1\end{pmatrix},
+  \qquad
+  \begin{aligned}
+    \det(tE-A)&=(t-2)\bigl[(t-3)(t-1)-8\bigr]\\
+              &=(t-5)(t-2)(t+1).
+  \end{aligned}
+\]
+设 $v=(a,b,c)^\T$。由 $Av=\lambda v$ 的后两行得 $(\lambda-3)b=2a$，$(\lambda-1)c=-2a$。
+对 $\lambda=5,2,-1$ 依次取特征向量 $(2,2,-1)^\T,\,(-1,2,2)^\T,\,(2,-1,2)^\T$。
+三者两两正交，长度均为 $3$。单位化后按列排列，得正交变换及标准形
+\[
+  X=Q_1Y,\qquad Q_1=\frac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix},
+  \qquad \boxed{f=5y_1^2+2y_2^2-y_3^2}.
+\]
+
+\textbf{（2）}令 $e=(1,1,1)^\T$，则 $A=ee^\T-E$，故 $Ae=2e$。对任意 $v\perp e$ 有 $Av=-v$。
+在 $e^\perp$ 中取两个正交向量 $(1,-1,0)^\T$ 和 $(1,1,-2)^\T$，与 $e$ 一同单位化，得
+\[
+  X=Q_2Y,\quad
+  Q_2=\begin{pmatrix}
+    1/\sqrt3 & 1/\sqrt2 & 1/\sqrt6\\
+    1/\sqrt3 &-1/\sqrt2 & 1/\sqrt6\\
+    1/\sqrt3 & 0        &-2/\sqrt6
+  \end{pmatrix},
+  \qquad \boxed{f=2y_1^2-y_2^2-y_3^2}.
+\]
+
+\newpage
+\section*{第 5 题\quad 用配方法化二次型为标准形}
+\textbf{（1）}先将含 $x_1$ 的项配成完全平方，得
+\[
+  f=(x_1+x_2)^2-x_2^2+2x_2x_3-x_3^2=(x_1+x_2)^2-(x_2-x_3)^2.
+\]
+令 $y_1=x_1+x_2,\ y_2=x_2-x_3,\ y_3=x_3$。反解得非奇异线性变换及标准形
+\[
+  X=P_1Y,\qquad P_1=\begin{pmatrix}1&-1&-1\\0&1&1\\0&0&1\end{pmatrix},
+  \qquad \det P_1=1,\qquad \boxed{f=y_1^2-y_2^2}.
+\]
+
+\textbf{（2）}令 $s=(x_1+x_2)/2,\ d=(x_1-x_2)/2$。由 $x_1=s+d,\ x_2=s-d$ 得
+\[
+  f=x_1x_2+(x_1+x_2)x_3=s^2-d^2+2sx_3=(s+x_3)^2-d^2-x_3^2.
+\]
+令 $y_1=s+x_3,\ y_2=d,\ y_3=x_3$。反解得非奇异线性变换及标准形
+\[
+  X=P_2Y,\quad P_2=\begin{pmatrix}1&1&-1\\1&-1&-1\\0&0&1\end{pmatrix},
+  \quad \det P_2=-2,\qquad \boxed{f=y_1^2-y_2^2-y_3^2}.
+\]
+
+\section*{第 7 题\quad 若 $A,B$ 均合同于 $C$，则 $A$ 合同于 $B$}
+由题设，存在可逆矩阵 $P,Q$，使得 $P^\T AP=C=Q^\T BQ$。取 $R=PQ^{-1}$，则 $R$ 可逆，且
+\[
+  R^\T AR=(Q^{-1})^\T P^\T APQ^{-1}
+         =(Q^{-1})^\T C Q^{-1}=B.
+\]
+故 $A$ 合同于 $B$。
+
+\section*{第 9 题\quad 证明分块对角矩阵的合同关系}
+对 $i=1,2$，取可逆矩阵 $P_i$ 使得 $P_i^\T A_iP_i=B_i$。
+令 $P=\diag(P_1,P_2)$，则 $P$ 可逆，且
+\[
+  P^\T\begin{pmatrix}A_1&O\\O&A_2\end{pmatrix}P
+  =\begin{pmatrix}P_1^\T A_1P_1&O\\O&P_2^\T A_2P_2\end{pmatrix}
+  =\begin{pmatrix}B_1&O\\O&B_2\end{pmatrix}.
+\]
+故题中两个分块对角矩阵合同。
+
+\section*{第 11 题\quad 用秩与正惯性指数判定实对称矩阵合同}
+记 $n$ 阶实对称矩阵 $M$ 的正、负惯性指数分别为 $p_M,q_M$。
+由惯性定理，二次型 $X^\T MX$ 的规范标准形唯一，其矩阵为
+\[
+  J_M=\diag(E_{p_M},-E_{q_M},O_{n-r(M)}),\qquad r(M)=p_M+q_M.
+\]
+
+\textbf{必要性。}设 $B=P^\T AP$，其中 $P$ 可逆。左、右乘可逆矩阵均不改变秩，故 $r(B)=r(A)$。
+再取可逆矩阵 $S$ 使 $S^\T BS=J_B$，则 $PS$ 可逆，且
+\[
+  (PS)^\T A(PS)=S^\T BS=J_B.
+\]
+由规范标准形的唯一性得 $J_A=J_B$，故 $p_A=p_B$。
+
+\textbf{充分性。}若 $r(A)=r(B)$ 且 $p_A=p_B$，则
+\[
+  q_A=r(A)-p_A=r(B)-p_B=q_B,\qquad n-r(A)=n-r(B).
+\]
+因此 $J_A=J_B$。由第 7 题，$A,B$ 合同于同一个矩阵，故 $A$ 合同于 $B$。
+\end{document}
